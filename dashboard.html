@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Sistem Bahan Ajar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.jpg" alt="Logo" class="logo">
+                <h1>Sistem Bahan Ajar</h1>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="user-greeting">
+                    <i class="bi bi-person-circle"></i>
+                    <div>
+                        <small>Selamat datang,</small>
+                        <p id="greetingText">Loading...</p>
+                    </div>
+                </div>
+
+                <ul class="nav-menu">
+                    <li class="active">
+                        <a href="dashboard.html">
+                            <i class="bi bi-grid-1x2-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="stok.html" id="btnBahanAjar">
+                            <i class="bi bi-book"></i>
+                            <span>Informasi Bahan Ajar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tracking.html">
+                            <i class="bi bi-truck"></i>
+                            <span>Tracking Pengiriman</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="submenu-toggle">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Laporan</span>
+                            <i class="bi bi-chevron-down submenu-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="#monitoring">
+                                    <i class="bi bi-activity"></i>
+                                    <span>Monitoring Progress DO</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#rekap">
+                                    <i class="bi bi-clipboard-data"></i>
+                                    <span>Rekap Bahan Ajar</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#histori">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Histori Transaksi</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="content-header">
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="header-tools">
+                    <button class="btn-icon">
+                        <i class="bi bi-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-icon">
+                        <i class="bi bi-gear"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="dashboard-header">
+                    <h2>Dashboard Overview</h2>
+                    <p class="text-muted">Ringkasan aktivitas dan status pengiriman</p>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(99,102,241,0.1)">
+                            <i class="bi bi-box-seam" style="color: #6366f1"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Pengiriman</h3>
+                            <p class="stat-value">1,234</p>
+                            <small class="stat-change positive">
+                                <i class="bi bi-arrow-up"></i> 12% dari bulan lalu
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(34,197,94,0.1)">
+                            <i class="bi bi-check2-circle" style="color: #22c55e"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Terkirim</h3>
+                            <p class="stat-value">1,180</p>
+                            <small class="stat-change positive">
+                                <i class="bi bi-arrow-up"></i> 95.6% sukses
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(234,179,8,0.1)">
+                            <i class="bi bi-clock" style="color: #eab308"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Dalam Proses</h3>
+                            <p class="stat-value">48</p>
+                            <small class="stat-change neutral">
+                                <i class="bi bi-dash"></i> Normal
+                            </small>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: rgba(239,68,68,0.1)">
+                            <i class="bi bi-exclamation-triangle" style="color: #ef4444"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Masalah</h3>
+                            <p class="stat-value">6</p>
+                            <small class="stat-change negative">
+                                <i class="bi bi-arrow-down"></i> Perlu perhatian
+                            </small>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="dashboard-grid">
+                    <!-- Recent Shipments -->
+                    <section class="dashboard-card shipping-list">
+                        <div class="card-header">
+                            <h3>Pengiriman Terbaru</h3>
+                            <a href="tracking.html" class="btn-text">Lihat Semua</a>
+                        </div>
+                        <div class="shipment-items">
+                            <div class="shipment-item">
+                                <div class="status-badge success">Terkirim</div>
+                                <h4>DO-2025102701</h4>
+                                <p>Budi Santoso - Matematika Diskrit</p>
+                                <small>Jakarta → Bandung • 26 Oct 2025</small>
+                            </div>
+                            <div class="shipment-item">
+                                <div class="status-badge warning">Dalam Perjalanan</div>
+                                <h4>DO-2025102702</h4>
+                                <p>Ani Wijaya - Algoritma & Pemrograman</p>
+                                <small>Jakarta → Surabaya • 27 Oct 2025</small>
+                            </div>
+                            <div class="shipment-item">
+                                <div class="status-badge info">Diproses</div>
+                                <h4>DO-2025102703</h4>
+                                <p>Citra Dewi - Basis Data Lanjut</p>
+                                <small>Jakarta → Medan • 27 Oct 2025</small>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- Stock Overview -->
+                    <section class="dashboard-card stock-overview">
+                        <div class="card-header">
+                            <h3>Stok Bahan Ajar</h3>
+                            <a href="stok.html" class="btn-text">Kelola Stok</a>
+                        </div>
+                        <link rel="stylesheet" href="css/stok.css"> 
+                       <div class="data-stok">
+                            <div class="table-responsive">
+                                <div class="table-container">
+                                    <table class="stock-table">
+                                    <thead>
+                                        <tr>
+                                          
+                                            <th>Kode</th>
+                                            <th>Nama Bahan Ajar</th>
+                                            <th>Kategori</th>
+                                            <th>Stok</th>
+                                            <th>Minimum</th>
+                                            <th>Harga</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="dashboardStockTableBody">
+                                        <!-- Data will be populated by JavaScript -->
+                                    </tbody>
+
+                                </table>
+                                </div>
+                            </div>
+                       </div>
+                    </section>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/dashboard.js"></script>
+    <script>
+        dashboardStockTableBody.innerHTML = '';
+        
+        dataBahanAjar.slice(0, 5).forEach(item => {
+            const row = document.createElement('tr');
+            row.innerHTML = `
+                <td>${item.kode}</td>
+                <td>${item.nama}</td>
+                <td>${item.kategori}</td>
+                <td>${item.stok}</td>
+                <td>${item.minimum}</td>
+                <td>Rp ${item.harga.toLocaleString('id-ID')}</td>
+                <td>
+                     <span class="status-pill ${getStatusClass(item.status)}">
+                        ${item.status}
+                    </span>
+                </td>
+            `;
+            dashboardStockTableBody.appendChild(row);
+        });
+         function getStatusClass(status) {
+                switch(status) {
+                    case 'Tersedia': return 'status-available';
+                    case 'Hampir Habis': return 'status-low';
+                    case 'Perlu Restock': return 'status-restock';
+                    default: return '';
+                }
+            }
+    </script>
+</body>
+</html>

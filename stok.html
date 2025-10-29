@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Stok Bahan Ajar - Sistem Bahan Ajar</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <link rel="stylesheet" href="css/stok.css">
+</head>
+<body>
+    <div class="wrapper">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <img src="assets/logo.jpg" alt="Logo" class="logo">
+                <h1>Sistem Bahan Ajar</h1>
+            </div>
+
+            <div class="sidebar-content">
+                <div class="user-greeting">
+                    <i class="bi bi-person-circle"></i>
+                    <div>
+                        <small>Selamat datang,</small>
+                        <p id="greetingText">Loading...</p>
+                    </div>
+                </div>
+
+                <ul class="nav-menu">
+                    <li>
+                        <a href="dashboard.html">
+                            <i class="bi bi-grid-1x2-fill"></i>
+                            <span>Dashboard</span>
+                        </a>
+                    </li>
+                    <li class="active">
+                        <a href="stok.html">
+                            <i class="bi bi-book"></i>
+                            <span>Informasi Bahan Ajar</span>
+                        </a>
+                    </li>
+                    <li>
+                        <a href="tracking.html">
+                            <i class="bi bi-truck"></i>
+                            <span>Tracking Pengiriman</span>
+                        </a>
+                    </li>
+                    <li class="has-submenu">
+                        <a href="#" class="submenu-toggle">
+                            <i class="bi bi-file-earmark-text"></i>
+                            <span>Laporan</span>
+                            <i class="bi bi-chevron-down submenu-arrow"></i>
+                        </a>
+                        <ul class="submenu">
+                            <li>
+                                <a href="#monitoring">
+                                    <i class="bi bi-activity"></i>
+                                    <span>Monitoring Progress DO</span>
+                                </a>
+                            </li>
+                            <li>
+                                <a href="#rekap">
+                                    <i class="bi bi-clipboard-data"></i>
+                                    <span>Rekap Bahan Ajar</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </li>
+                    <li>
+                        <a href="#histori">
+                            <i class="bi bi-clock-history"></i>
+                            <span>Histori Transaksi</span>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+
+            <div class="sidebar-footer">
+                <a href="login.html" class="logout">
+                    <i class="bi bi-box-arrow-left"></i>
+                    <span>Keluar</span>
+                </a>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <header class="content-header">
+                <button id="sidebarToggle" class="sidebar-toggle">
+                    <i class="bi bi-list"></i>
+                </button>
+                <div class="header-tools">
+                    <button class="btn-icon">
+                        <i class="bi bi-bell"></i>
+                        <span class="badge">3</span>
+                    </button>
+                    <button class="btn-icon">
+                        <i class="bi bi-gear"></i>
+                    </button>
+                </div>
+            </header>
+
+            <div class="content-body">
+                <div class="dashboard-header">
+                    <h2>Stok Bahan Ajar</h2>
+                    <p class="text-muted">Kelola informasi dan stok bahan ajar</p>
+                </div>
+
+                <!-- Actions Bar -->
+                <div class="actions-bar">
+                    <div class="search-box">
+                        <i class="bi bi-search"></i>
+                        <input type="text" id="searchInput" placeholder="Cari bahan ajar...">
+                    </div>
+                    <button class="btn btn-primary" id="btnTambah">
+                        <i class="bi bi-plus-lg"></i>
+                        Tambah Bahan Ajar
+                    </button>
+                </div>
+
+                <!-- Stock Table -->
+                <div class="table-container">
+                    <table class="stock-table">
+                        <thead>
+                            <tr>
+                                <th>ID</th>
+                                <th>Kode</th>
+                                <th>Nama Bahan Ajar</th>
+                                <th>Kategori</th>
+                                <th>Stok</th>
+                                <th>Minimum</th>
+                                <th>Harga</th>
+                                <th>Status</th>
+                                <th>Aksi</th>
+                            </tr>
+                        </thead>
+                        <tbody id="stockTableBody">
+                            <!-- Data will be populated by JavaScript -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal Tambah/Edit -->
+    <div class="modal" id="stockModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Tambah Bahan Ajar</h3>
+                <button class="btn-close" id="btnCloseModal">
+                    <i class="bi bi-x-lg"></i>
+                </button>
+            </div>
+            <form id="stockForm">
+                <div class="form-group">
+                    <label for="kode">Kode Bahan Ajar</label>
+                    <input type="text" id="kode" required placeholder="Contoh: MTK001">
+                </div>
+                <div class="form-group">
+                    <label for="nama">Nama Bahan Ajar</label>
+                    <input type="text" id="nama" required placeholder="Nama lengkap bahan ajar">
+                </div>
+                <div class="form-group">
+                    <label for="kategori">Kategori</label>
+                    <select id="kategori" required>
+                        <option value="">Pilih kategori</option>
+                        <option value="Matematika">Matematika</option>
+                        <option value="Komputer">Komputer</option>
+                        <option value="Fisika">Fisika</option>
+                        <option value="Kimia">Kimia</option>
+                    </select>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="stok">Stok</label>
+                        <input type="number" id="stok" required min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="minimum">Stok Minimum</label>
+                        <input type="number" id="minimum" required min="0">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="harga">Harga (Rp)</label>
+                    <input type="number" id="harga" required min="0" step="1000">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn-secondary" id="btnCancel">Batal</button>
+                    <button type="submit" class="btn-primary">Simpan</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/stok.js"></script>
+</body>
+</html>

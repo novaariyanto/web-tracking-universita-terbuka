@@ -1,0 +1,4 @@
+document.addEventListener('DOMContentLoaded',function(){const form=document.getElementById('loginForm');const email=document.getElementById('email');const password=document.getElementById('password');const toggle=document.querySelector('.toggle');if(toggle){toggle.addEventListener('click',()=>{if(password.type==='password'){password.type='text';toggle.textContent='Sembunyikan'}else{password.type='password';toggle.textContent='Tampilkan'}})}
+form.addEventListener('submit',function(e){e.preventDefault();const em=email.value.trim();const pw=password.value||'';if(!em){email.focus();alert('Masukkan email Anda.');return}if(pw.length<6){password.focus();alert('Password harus minimal 6 karakter.');return}
+// Simulasi login sukses (ganti dengan request ke server)
+form.querySelector('.btn').textContent='Memproses…';setTimeout(()=>{alert('Login berhasil (simulasi). Mengalihkan...');window.location.href='dashboard.html'},700)})})
